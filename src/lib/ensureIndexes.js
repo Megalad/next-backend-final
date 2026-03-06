@@ -27,6 +27,12 @@ export async function ensureIndexes() {
   const booksCollection = db.collection(COLLECTIONS.BOOKS);
   const borrowsCollection = db.collection(COLLECTIONS.BORROWS);
 
+  // Cleanup obsolete index from old schema (isbn field is no longer used).
+  const bookIndexes = await booksCollection.indexes();
+  if (bookIndexes.some((index) => index.name === "isbn_1")) {
+    await booksCollection.dropIndex("isbn_1");
+  }
+
   await usersCollection.createIndex({ username: 1 }, { unique: true });
   await usersCollection.createIndex({ email: 1 }, { unique: true });
 

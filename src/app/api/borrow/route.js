@@ -40,10 +40,13 @@ function canTransition(from, to, actorRole) {
 }
 
 export async function OPTIONS() {
+  // ...existing code for CORS (see Item)
+
   return new Response(null, { status: 200, headers: corsHeaders });
 }
 
 export async function GET(req) {
+  // TODO: Implement list existing request
   try {
     const decodedUser = verifyJWT(req);
     if (!decodedUser) {
@@ -71,6 +74,7 @@ export async function GET(req) {
 }
 
 export async function POST(req) {
+  // TODO: Implement create a new request
   try {
     const decodedUser = verifyJWT(req);
     if (!decodedUser) {
@@ -190,7 +194,6 @@ export async function PATCH(req) {
       return NextResponse.json({ message: "Book not found" }, { status: 404, headers: corsHeaders });
     }
 
-    // Quantity changes are applied only when request transitions affect stock.
     if (normalizedStatus === REQUEST_STATUS.ACCEPTED) {
       const decrement = await booksCollection.updateOne(
         { _id: currentRequest.bookId, status: "ACTIVE", quantity: { $gt: 0 } },

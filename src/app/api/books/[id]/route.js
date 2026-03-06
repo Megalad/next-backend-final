@@ -1,3 +1,7 @@
+// TODO: Students must implement CRUD for Book here, similar to Item.
+// Example: GET (get book by id), PATCH (update), DELETE (remove)
+
+// import necessary modules and setup as in Item
 import { ROLES, verifyJWT } from "@/lib/auth";
 import corsHeaders from "@/lib/cors";
 import { COLLECTIONS, DB_NAME, getClientPromise } from "@/lib/mongodb";
@@ -21,10 +25,12 @@ function invalidBookIdResponse() {
 }
 
 export async function OPTIONS() {
+  // ...existing code for CORS (see Item)
   return new Response(null, { status: 200, headers: corsHeaders });
 }
 
 export async function GET(req, { params }) {
+    // TODO: Implement get book by id
   try {
     const decodedUser = verifyJWT(req);
     if (!decodedUser) {
@@ -56,6 +62,7 @@ export async function GET(req, { params }) {
 }
 
 export async function PATCH(req, { params }) {
+  // TODO: Implement update book by id
   try {
     const decodedUser = verifyJWT(req);
     if (!decodedUser) {
@@ -129,6 +136,7 @@ export async function PATCH(req, { params }) {
 }
 
 export async function DELETE(req, { params }) {
+  // TODO: Implement delete book by id
   try {
     const decodedUser = verifyJWT(req);
     if (!decodedUser) {

@@ -1,5 +1,8 @@
+// TODO: Students must implement CRUD for Book here, similar to Item.
+// Example: GET (list all books), POST (create book)
 import { ROLES, verifyJWT } from "@/lib/auth";
 import corsHeaders from "@/lib/cors";
+import { ensureIndexes } from "@/lib/ensureIndexes";
 import { COLLECTIONS, DB_NAME, getClientPromise } from "@/lib/mongodb";
 import { NextResponse } from "next/server";
 
@@ -16,10 +19,13 @@ function normalizeBook(book) {
 }
 
 export async function OPTIONS() {
+  // ...existing code for CORS (see Item)
   return new Response(null, { status: 200, headers: corsHeaders });
 }
 
 export async function GET(req) {
+    // TODO: Implement list all books
+
   try {
     const decodedUser = verifyJWT(req);
     if (!decodedUser) {
@@ -54,12 +60,20 @@ export async function GET(req) {
       },
       { status: 200, headers: corsHeaders }
     );
-  } catch {
-    return NextResponse.json({ message: "Internal server error" }, { status: 500, headers: corsHeaders });
+  } catch (error) {
+    console.error("GET /api/books failed:", error);
+    return NextResponse.json(
+      {
+        message: "Internal server error",
+        ...(process.env.NODE_ENV !== "production" ? { detail: String(error?.message || error) } : {}),
+      },
+      { status: 500, headers: corsHeaders }
+    );
   }
 }
 
 export async function POST(req) {
+    // TODO: Implement create a new book
   try {
     const decodedUser = verifyJWT(req);
     if (!decodedUser) {
@@ -88,6 +102,8 @@ export async function POST(req) {
       );
     }
 
+    await ensureIndexes();
+
     const client = await getClientPromise();
     const db = client.db(DB_NAME);
     const booksCollection = db.collection(COLLECTIONS.BOOKS);
@@ -111,7 +127,14 @@ export async function POST(req) {
       },
       { status: 201, headers: corsHeaders }
     );
-  } catch {
-    return NextResponse.json({ message: "Internal server error" }, { status: 500, headers: corsHeaders });
+  } catch (error) {
+    console.error("POST /api/books failed:", error);
+    return NextResponse.json(
+      {
+        message: "Internal server error",
+        ...(process.env.NODE_ENV !== "production" ? { detail: String(error?.message || error) } : {}),
+      },
+      { status: 500, headers: corsHeaders }
+    );
   }
 }

@@ -1,3 +1,5 @@
+// REFERENCE: This file is provided as a user registration example.
+// Students must implement authentication and role-based logic as required in the exam.
 import { verifyJWT } from "@/lib/auth";
 import corsHeaders from "@/lib/cors";
 import { ensureRequiredUsers } from "@/lib/ensureIndexes";

@@ -1,5 +1,4 @@
 import { ensureIndexes } from "@/lib/ensureIndexes";
-import { ensureRequiredUsers } from "@/lib/ensureIndexes";
 import { NextResponse } from "next/server";
 
 export async function GET(request) {
@@ -25,8 +24,6 @@ export async function GET(request) {
     })
   }
 
-  await ensureIndexes();
-  await ensureRequiredUsers();
-
-  return NextResponse.json({ message: "Indexes and required users ensured" });
+  const result = await ensureIndexes();
+  return NextResponse.json({ message: "Indexes ensured" });
 }
